@@ -1,13 +1,13 @@
-import React from "react";
-import "../styles/Projects.css";
+﻿import React from "react";
+
 import {
   Grid,
   Typography,
   Paper,
   Card,
   CardContent,
-  CardMedia,
-  Divider,
+
+
   Link,
   withStyles,
 } from "@material-ui/core";
@@ -124,6 +124,7 @@ class Projects extends React.Component {
     const projects = [
       {
         title: "Voxel JS Game",
+        hidden: true,
         videoId: "TiNio3h_IE8",
         description:
           "Voxel JS Game is a voxel based game engine built with React and Three.js. Uses service workers to offload processing off main thread. Just trying to push JS to its limits. Made with bun and three js only. It is a work in progress and is not yet complete.",
@@ -206,20 +207,27 @@ class Projects extends React.Component {
             item
             xs={12}
             md={10}
-            lg={8}
+            lg={12}
             style={{ margin: "0 auto", paddingBottom: "20px" }}
           >
-            <Paper className={classes.paper}>
-              <Typography variant="h3" className={classes.header}>
-                My Projects
+            <Paper className={classes.paper + " editorial-page"}>
+              <Typography variant="h3" component="h1" className={classes.header + " editorial-title"}>
+                Selected work
               </Typography>
 
-              {projects.map((project, index) => (
-                <React.Fragment key={index}>
-                  {index > 0 && <Divider className={classes.divider} />}{" "}
-                  <Card className={classes.projectCard}>
+              <section className="naygn-showcase" aria-labelledby="naygn-title">
+                <p className="eyebrow">Leadership / Nuclearn</p>
+                <h2 id="naygn-title">Nuclearn NAYGN</h2>
+                <p>I serve as president of Nuclearn’s chapter of North American Young Generation in Nuclear (NAYGN).</p>
+                <p><strong>700+ hours in 2026</strong> across community service, personal development, and networking.</p>
+              </section>
+
+              <div className="work-grid">{projects.filter((project) => !project.hidden).map((project) => (
+
+
+                  <Card component="article" key={project.title} className={classes.projectCard + " work-card"}>
                     <CardContent style={{ overflow: "hidden" }}>
-                      <Typography variant="h5" className={classes.sectionTitle}>
+                      <Typography variant="h5" component="h2" className={classes.sectionTitle + " work-title"}>
                         {project.title}
                       </Typography>
 
@@ -240,7 +248,7 @@ class Projects extends React.Component {
                           <iframe
                             className={classes.video}
                             src={`https://www.youtube.com/embed/${project.videoId}`}
-                            title="YouTube video player"
+                            title={project.title} loading="lazy"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen
                           />
@@ -248,8 +256,8 @@ class Projects extends React.Component {
                       ) : (
                         <img
                           src={project.image}
-                          alt={project.title}
-                          className={classes.projectImage}
+                          alt={project.title} loading="lazy"
+                          className={classes.projectImage + " work-image"}
                         />
                       )}
 
@@ -258,8 +266,8 @@ class Projects extends React.Component {
                       </Typography>
                     </CardContent>
                   </Card>
-                </React.Fragment>
-              ))}
+
+              ))}</div>
             </Paper>
           </Grid>
         </Grid>

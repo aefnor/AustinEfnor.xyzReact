@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import '../styles/About.css';
 import {
   Grid,
@@ -217,12 +217,12 @@ class About extends React.Component {
       <div className={classes.root}>
         <Grid container spacing={3}>
           <Grid item xs={12} md={10} style={{ margin: '0 auto' }}>
-            <Paper className={classes.paper}>
-              <Typography variant="h3" className={classes.header}>
+            <Paper className={classes.paper + " editorial-page"}>
+              <Typography variant="h3" component="h1" className={classes.header + " editorial-title"}>
                 About Me
               </Typography>
 
-              <Typography variant="h5" className={classes.sectionTitle}>Intro</Typography>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>Intro</Typography>
               <Typography variant="body1" className={classes.paragraph}>
                 I am a Co-Founder of{' '}
                 <a href="https://intern.supply" target="_blank" rel="noopener noreferrer" className={classes.link}>
@@ -232,14 +232,14 @@ class About extends React.Component {
 
               <Divider style={{ margin: '2rem 0' }} />
 
-              <Typography variant="h5" className={classes.sectionTitle}>Currently</Typography>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>Currently</Typography>
               <Typography variant="body1" className={classes.paragraph}>
                 I recently started at NuclearnAI as a Full Stack Developer, integrating AI into Nuclear Utilities.
               </Typography>
-{/* 
+{/*
               <Divider style={{ margin: '2rem 0' }} />
 
-              <Typography variant="h5" className={classes.sectionTitle}>Fun Facts</Typography>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>Fun Facts</Typography>
               <List>
                 {[
                   "I've been to Iceland and want to go again",
@@ -255,7 +255,7 @@ class About extends React.Component {
 
               <Divider style={{ margin: '2rem 0' }} />
 
-              <Typography variant="h5" className={classes.sectionTitle}>My Dogs</Typography>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>My Dogs</Typography>
               <Grid container spacing={3} className={classes.imageGrid}>
                 {dogImages.map((dog, i) => (
                   <Grid item xs={12} sm={6} md={4} key={i} style={{ padding: '12px' }}>
@@ -272,7 +272,7 @@ class About extends React.Component {
 
               <Divider style={{ margin: '2rem 0' }} />
 
-              <Typography variant="h5" className={classes.sectionTitle}>Boots 'n Cats</Typography>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>Boots 'n Cats</Typography>
               <Grid container spacing={3} className={classes.imageGrid}>
                 {technoImages.map((item, i) => (
                   <Grid item xs={12} sm={6} md={4} key={i} style={{ padding: '12px' }}>

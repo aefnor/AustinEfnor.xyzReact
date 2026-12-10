@@ -1,0 +1,70 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+body { background: #f7f5ef; }
+.portfolio-shell { --ink: #202820; --accent: #385c49; --line: #d7d9cd; --project-media: #e4e8df; max-width: 1440px; margin: auto; padding: 0 clamp(20px, 5vw, 80px); color: var(--ink); font-family: 'DM Sans', sans-serif; }
+.portfolio-shell a { color: inherit; }
+.portfolio-shell a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.site-header, .site-footer, .section-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-header { min-height: 82px; border-bottom: 1px solid var(--line); }
+.site-header a, .site-footer a, .project-card { text-decoration: none; }
+.wordmark { font-size: 1.35rem; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+.wordmark span, .intro em { color: var(--accent); }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px clamp(12px, 3vw, 36px); }
+.site-header nav a { padding-block: 8px; border-bottom: 1px solid transparent; }
+.site-header nav a:hover, .site-header nav a.active { border-color: currentColor; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 390px); justify-content: center; align-items: center; gap: clamp(24px, 4vw, 56px); padding-block: clamp(36px, 5vw, 68px); border-bottom: 1px solid var(--line); }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .72rem; font-weight: 700; }
+.intro h1 { margin: 17px 0; font-size: clamp(3rem, 7.5vw, 7rem); line-height: .98; letter-spacing: -.085em; }
+.intro em { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+.intro-copy { max-width: 34ch; font-size: clamp(1rem, 1.7vw, 1.25rem); line-height: 1.6; }
+.portfolio-shell .primary-link { display: inline-flex; gap: 24px; padding: 14px 20px; margin-top: 12px; background: var(--accent); color: white; text-decoration: none; border-radius: 100px; }
+.primary-link:hover { filter: brightness(.85); }
+.portrait { margin: 0; width: 100%; aspect-ratio: 1; background: #dde1d6; border-radius: 24px; overflow: hidden; }
+.portrait img, .project-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait img { transform: scale(1.18); transform-origin: 47% 40%; }
+.selected { padding-block: clamp(28px, 4vw, 56px); }
+.section-header { margin-bottom: 24px; }
+.section-header h2 { margin: 0; font-size: clamp(1.7rem, 4vw, 3.5rem); letter-spacing: -.065em; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.project-card { min-width: 0; }
+.project-card img { aspect-ratio: 16 / 10; height: auto; object-fit: contain; background: var(--project-media); border-radius: 12px; }
+.project-card span { display: flex; justify-content: space-between; padding-block: 14px; font-size: 1.15rem; font-weight: 700; }
+.project-card:hover span { text-decoration: underline; }
+.site-footer { flex-wrap: wrap; border-top: 1px solid var(--line); padding-block: 28px; }
+.site-footer span { margin-right: auto; }
+.inner-page { padding-block: 24px; min-width: 0; }
+@media (max-width: 680px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 16px; }
+  .intro, .project-grid { grid-template-columns: 1fr; }
+  .portrait { max-width: 300px; justify-self: center; }
+}
+
+.inner-page .editorial-page { background: transparent; box-shadow: none; padding: 0; color: var(--ink); }
+.inner-page .editorial-page .MuiTypography-root { font-family: inherit; }
+.inner-page .editorial-page .editorial-title { color: var(--ink); text-align: left; font-size: clamp(2.75rem, 7vw, 6rem); letter-spacing: -.075em; line-height: 1; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.inner-page .editorial-page .editorial-section-title { color: var(--accent); letter-spacing: -.035em; }
+.inner-page .editorial-page p { line-height: 1.65; overflow-wrap: anywhere; }
+.inner-page .editorial-page a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); }
+.naygn-showcase { margin-block: 0 clamp(24px, 5vw, 56px); padding: clamp(24px, 5vw, 56px); background: var(--project-media); border-radius: 12px; }
+.naygn-showcase h2 { margin: 0; font-size: clamp(2rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.065em; }
+.naygn-showcase p:last-child { max-width: 52ch; margin-bottom: 0; }
+.inner-page .editorial-page article, .inner-page .editorial-page .MuiCard-root { background: #fffdf7; border: 1px solid var(--line); box-shadow: none; margin-bottom: 0; }
+@media (max-width: 720px) {
+  .work-grid { grid-template-columns: 1fr; }
+}
+
+.inner-page .editorial-page .work-card { background: transparent; border: 0; color: var(--ink); box-shadow: none; transform: none; }
+.inner-page .editorial-page .work-card .MuiCardContent-root { padding: 0; }
+.inner-page .editorial-page .work-card .work-title { color: var(--ink); font-weight: 700; margin-top: 0; }
+.inner-page .editorial-page .work-card .work-image { display: block; aspect-ratio: 16 / 10; max-height: none; background: var(--project-media); border-radius: 12px; }
+
+.contact-page { max-width: 720px; margin-inline: auto; padding-block: clamp(36px, 7vw, 96px); }
+.contact-page h1 { margin: 0 0 28px; font-size: clamp(2.75rem, 8vw, 6rem); letter-spacing: -.075em; line-height: 1; text-align: center; }
+.contact-page > p { text-align: center; }
+.contact-page form { display: grid; gap: 16px; background: var(--project-media); border-radius: 12px; padding: clamp(16px, 4vw, 36px); }
+.contact-page label { display: grid; gap: 6px; font-weight: 600; }
+.contact-page input, .contact-page textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid var(--accent); border-radius: 8px; background: #fffdf7; color: var(--ink); font: inherit; }
+.contact-page textarea { resize: vertical; }
+.contact-page button.primary-link { justify-self: start; border: 0; font: inherit; cursor: pointer; }
+.contact-page :is(input, textarea, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

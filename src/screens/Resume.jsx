@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import {
   Grid,
   Typography,
@@ -91,8 +91,8 @@ class Resume extends React.Component {
             lg={8}
             style={{ margin: "0 auto", paddingBottom: "20px" }}
           >
-            <Paper className={classes.paper}>
-              <Typography variant="h3" className={classes.header}>
+            <Paper className={classes.paper + " editorial-page"}>
+              <Typography variant="h3" component="h1" className={classes.header + " editorial-title"}>
                 Austin Efnor
               </Typography>
               <Typography variant="body1" align="center">
@@ -100,7 +100,7 @@ class Resume extends React.Component {
                 (480) 528-8760
               </Typography>
               <Divider className={classes.divider} />
-              <Typography variant="h5" className={classes.sectionTitle}>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>
                 Experience
               </Typography>
               {this.renderExperience(
@@ -163,15 +163,14 @@ class Resume extends React.Component {
                 ]
               )}
               <Divider className={classes.divider} />
-              <Typography variant="h5" className={classes.sectionTitle}>
+              <Typography variant="h5" component="h2" className={classes.sectionTitle + " editorial-section-title"}>
                 Education
               </Typography>
               <Typography variant="h6" className={classes.jobTitle}>
                 Arizona State University, Tempe, AZ
               </Typography>
               <Typography variant="body1">
-                B.S. in Computer Science, Software Engineering Emphasis (2015 –
-                2019)
+                B.S. in Computer Science, Software Engineering Emphasis (2015–2019)
               </Typography>{" "}
               <Typography variant="body1" paragraph>
                 <span className={classes.bold}>Capstone</span>: Jet Propulsion
